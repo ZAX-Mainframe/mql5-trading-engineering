@@ -20,7 +20,7 @@ Most expert advisors look good in a backtest because they were tuned on one mark
 | [Tick data](docs/02-tick-data.md) | A gap-free gold tick history 2010–2026 (707 million ticks) and how missing minutes are reconstructed |
 | [Broker clock independence](docs/03-broker-clock.md) | Why the same EA trades differently on brokers with different server time – and how to fix it |
 | [Architecture](docs/04-architecture.md) | How an EA is put together: modules, profiles, safety layers |
-| [Building blocks](docs/05-building-blocks.md) | Free, open-source pieces published in the MQL5 Code Base |
+| [Building blocks](building-blocks/README.md) | Four building blocks in detail: design, decision flow, journal output, interface |
 
 ## Toolset
 MQL5 / C++ · Python (pandas, matplotlib) · SQLite · MetaTrader 5 Strategy Tester · Linux + Wine for compiling and automation · Obsidian for documentation.
