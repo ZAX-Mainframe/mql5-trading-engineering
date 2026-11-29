@@ -10,5 +10,6 @@ Small, self-contained include files from the layers described in [Architecture](
 | Break-even and trailing stop in R | Stop to break-even at +1R, trailing from +1.5R (fixed or ATR); stops/freeze-level checks, stop only moves forward | [code/79902](https://www.mql5.com/en/code/79902) |
 | Safe pyramiding | Adds to a winner only when all open trades in that direction are at break-even – never more open risk than one add-on | [code/79994](https://www.mql5.com/en/code/79994) |
 | Can I trade right now | Session open, minutes to session end, quote freshness, trading permissions – one call, with the reason when the answer is no | [code/80192](https://www.mql5.com/en/code/80192) |
+| Same H4 and D1 candles on every broker | H2–D1 candles built from H1 on the New York close clock, server clock detected automatically | [code/80234](https://www.mql5.com/en/code/80234) |
 
-All four: https://www.mql5.com/en/users/luxvs87/publications
+All of them: https://www.mql5.com/en/users/luxvs87/publications
