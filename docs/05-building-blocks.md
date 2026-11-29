@@ -2,6 +2,8 @@
 
 Small, self-contained include files from the layers described in [Architecture](04-architecture.md), published for free with source code and a demo in the MQL5 Code Base. Each comes in English and German.
 
+**Detailed pages** (design decisions, decision flow, journal output, interface): [building-blocks/](../building-blocks/README.md)
+
 | Building block | What it does | Link |
 |---|---|---|
 | Risk lot calculator | Lot size from risk % (or fixed money) and stop distance; rounds down, returns 0 if the minimum lot would exceed the risk, checks free margin | [code/79855](https://www.mql5.com/en/code/79855) |
