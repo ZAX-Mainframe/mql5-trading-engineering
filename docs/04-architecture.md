@@ -3,7 +3,7 @@
 My EAs share one structure. Strategy logic is a small part of it – most of the code exists so that the strategy is executed the same way on every account.
 
 ```mermaid
-flowchart LR
+flowchart TD
   T[Tick] --> G{Safety layer}
   G -- blocked --> X[skip + reason in journal]
   G -- ok --> C[Reference-clock candles<br/>H1 → H4 / H12 / D1]
