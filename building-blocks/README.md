@@ -11,3 +11,4 @@ Each page shows **what the block does, why it is built that way, how it decides 
 | Safe pyramiding | Adding to winners without ever having more than one add-on of open risk | [pyramiding.md](pyramiding.md) |
 | Can I trade right now | Orders rejected with "market closed", or trades opened two minutes before the daily close | [session-check.md](session-check.md) |
 | NY-close candles | The same EA sees different H4/D1 candles on brokers with another server clock | [ny-bars.md](ny-bars.md) |
+| Daily loss and max loss guard | A prop account lost in one bad morning, floating loss counted from the start of the day | [equity-guard.md](equity-guard.md) |
