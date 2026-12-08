@@ -12,3 +12,4 @@ Each page shows **what the block does, why it is built that way, how it decides 
 | Can I trade right now | Orders rejected with "market closed", or trades opened two minutes before the daily close | [session-check.md](session-check.md) |
 | NY-close candles | The same EA sees different H4/D1 candles on brokers with another server clock | [ny-bars.md](ny-bars.md) |
 | Daily loss and max loss guard | A prop account lost in one bad morning, floating loss counted from the start of the day | [equity-guard.md](equity-guard.md) |
+| Spread filter with a median | A fixed max spread is wrong on every other broker and lets entries slip into rollover spikes | [spread-filter.md](spread-filter.md) |

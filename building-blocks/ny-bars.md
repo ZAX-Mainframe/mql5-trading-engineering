@@ -6,6 +6,7 @@
 - **One reference clock:** New York close (UTC+2, UTC+3 during US summer time) – the clock most gold and forex brokers already use, so on those brokers nothing changes.
 - **Build the big candles from H1** (H2 up to D1) on that clock instead of using the broker's own H4/D1.
 - **Detect the server clock** live from trade-server time minus GMT; in the Strategy Tester, where GMT is not available, the clock is chosen as an input. Knows NY close, EU summer-time brokers, Central Europe and any fixed offset.
+- **Restart-safe (1.01):** right after a terminal or VPS restart MT5 is not connected yet and the measured offset would be wrong. The block assumes NY close for the moment, measures again on the first tick after the connection and, if the clock is different, rebuilds the candles on its own.
 - **Only real H1 bars** go into a candle – weekends and holidays are not filled in.
 - A candle counts as closed when the first H1 bar of the next candle opens.
 
@@ -13,7 +14,9 @@
 ```mermaid
 flowchart TD
   A[OnInit] --> B{server clock}
-  B -- live --> C[trade-server time − GMT<br/>rounded to hours]
+  B -- live, connected --> C[trade-server time − GMT<br/>rounded to hours]
+  B -- live, not connected yet --> K[assume NY close<br/>measure on first tick after connection<br/>rebuild candles if different]
+  K --> E
   B -- tester --> D[clock from input<br/>default NY close]
   C --> E[shift to NY-close clock<br/>per date, incl. summer time]
   D --> E
@@ -34,6 +37,7 @@ The same XAUUSD tick data, once on a NY-close server and once on a server with C
 enum LS_CLOCK { LS_CLOCK_AUTO, LS_CLOCK_NYCLOSE, LS_CLOCK_EU, LS_CLOCK_CET, LS_CLOCK_FIXED };
 
 void   LS_ClockInit(const LS_CLOCK setting = LS_CLOCK_AUTO, const int fixedUtc = 2);
+bool   LS_ClockCheck();                            // OnTick: finishes a pending measurement, true = clock changed
 string LS_ClockName();
 int    LS_ShiftToNY(const datetime serverTime);     // seconds server clock -> NY-close clock
 
@@ -41,7 +45,7 @@ class LS_NYBars
 {
 public:
    bool     Init(const string sym, const ENUM_TIMEFRAMES tf, const int maxH1 = 20000);
-   bool     Update();                               // true when a candle has just closed
+   bool     Update();                               // true when a candle has just closed (checks the clock itself)
    int      Bars() const;                           // closed candles
    double   Open(const int shift);                  // shift 1 = last closed, 0 = forming
    double   High(const int shift);

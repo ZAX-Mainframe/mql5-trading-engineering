@@ -7,13 +7,16 @@
 - **Warning level before the limit:** from e.g. 80 % of the daily limit no new trades. It latches until the next day reset – no flipping between allowed and blocked on every tick.
 - **Breach = act, not just report:** close all positions, delete pending orders, block. Daily breach until the next reset, max breach until an explicit reset (new challenge).
 - **Survives a restart:** initial balance, day start, equity peak and state are kept in global variables of the terminal, keyed by account and magic. A VPS restart at noon does not reset the day.
+- **Restart-safe (1.01):** right after a terminal or VPS restart the terminal is not connected yet – balance and equity can read 0 and the server time is not the real one. The guard waits instead of acting on that: no checks, no new trades, and it loads its stored values on the first call after the connection. No false breach, no wrong day start.
 - **Whole account or one EA:** magic -1 guards every position on the account, otherwise only the positions of one magic number.
 - **Limits tighter than the rule:** the price can jump between two ticks and the close happens on the next tick, so the block is meant to run with its own limit slightly inside the firm's.
 
 ## How it works
 ```mermaid
 flowchart TD
-  A[OnTick / OnTimer: Update] --> B{new day since<br/>last check?}
+  A[OnTick / OnTimer: Update] --> R{connected and<br/>values loaded?}
+  R -- no --> W[WAITING · CanOpen = false<br/>no checks, nothing closed]
+  R -- yes --> B{new day since<br/>last check?}
   B -- yes --> C[store day start<br/>clear warning / daily stop]
   B -- no --> D
   C --> D[update equity peak]
@@ -48,7 +51,8 @@ public:
                        const double initialBalance = 0.0, const string tag = "LSG");
    LS_GUARD_STATE Update();                          // OnTick / OnTimer
    void           Reset(const double newInitial = 0.0);
-   bool           CanOpen() const;                   // false after warning level or breach
+   bool           CanOpen() const;                   // false after warning level, breach or while waiting
+   bool           Ready() const;                     // values loaded (false until the connection after a restart)
    double         RoomMoney() const;                 // money until the nearest floor
    bool           Fits(const double riskMoney) const;
    double         DayFloor() const;

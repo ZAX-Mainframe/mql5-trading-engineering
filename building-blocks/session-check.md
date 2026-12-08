@@ -7,12 +7,15 @@
 - Uses the broker's **session table** in server time; sessions over midnight and 24-hour sessions are handled.
 - **Minimum time to the session end:** no new trade if the session closes within N minutes.
 - **Quote freshness:** if the last quote is older than N seconds, the market is treated as closed – this catches early holiday closes.
+- **Restart-safe (1.01):** before the terminal is connected, trade-server time is not the real server time – then the answer is "not connected" instead of a guess.
 - Uses trade-server time, so it is also correct on weekends without ticks. If a symbol has no session table at all, it does not block.
 
 ## How it decides
 ```mermaid
 flowchart TD
-  A[before sending an order] --> B{algo trading allowed?}
+  A[before sending an order] --> Z{terminal connected?}
+  Z -- no --> N
+  Z -- yes --> B{algo trading allowed?}
   B -- no --> N[false + reason]
   B -- yes --> C{symbol tradable<br/>not close-only?}
   C -- no --> N
@@ -32,6 +35,7 @@ A week in the Strategy Tester: the daily close, the weekend and the reopen, each
 
 ## Interface
 ```cpp
+bool   LS_Connected();                                          // terminal connected (tester: always true)
 bool   LS_SessionOpen(const string sym, datetime t = 0);        // a session is running
 int    LS_MinutesToSessionEnd(const string sym, datetime t = 0); // -1 = closed
 long   LS_TickAgeSeconds(const string sym);                      // seconds since last quote
